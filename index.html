@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简历优化助手</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 简历优化助手</h1>
+            <p>输入你的简历和目标职位描述（JD），获取针对性的优化建议和匹配度评分。</p>
+        </header>
+
+        <div class="test-data-selector">
+            <label for="test-data">快速加载测试数据：</label>
+            <select id="test-data">
+                <option value="">-- 请选择测试数据 --</option>
+                <option value="frontend">测试数据 1：前端开发工程师</option>
+                <option value="pm">测试数据 2：产品经理</option>
+                <option value="marketing">测试数据 3：市场营销专员</option>
+            </select>
+            <button id="load-btn" class="btn secondary">加载数据</button>
+        </div>
+
+        <main>
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="resume-input">你的简历文本</label>
+                    <textarea id="resume-input" placeholder="请在此粘贴你的简历内容..."></textarea>
+                </div>
+                <div class="input-group">
+                    <label for="jd-input">目标职位描述 (JD)</label>
+                    <textarea id="jd-input" placeholder="请在此粘贴目标职位的要求和描述..."></textarea>
+                </div>
+            </div>
+
+            <div class="action-section">
+                <button id="analyze-btn" class="btn primary">开始分析与优化</button>
+            </div>
+
+            <div id="results-section" class="results-section hidden">
+                <h2>分析结果</h2>
+                
+                <div class="score-card">
+                    <h3>整体匹配度评分</h3>
+                    <div class="score-circle">
+                        <span id="match-score">0</span><span class="score-suffix">分</span>
+                    </div>
+                    <p id="score-comment" class="score-comment"></p>
+                </div>
+
+                <div class="analysis-grid">
+                    <div class="card">
+                        <h3>🎯 关键词匹配分析</h3>
+                        <div class="keyword-stats">
+                            <p>JD 提取关键词：<span id="jd-keywords-count">0</span> 个</p>
+                            <p>简历覆盖关键词：<span id="matched-keywords-count">0</span> 个</p>
+                        </div>
+                        <div class="keyword-lists">
+                            <div class="keyword-group">
+                                <h4>✅ 已匹配的关键词</h4>
+                                <div id="matched-keywords" class="tags matched"></div>
+                            </div>
+                            <div class="keyword-group">
+                                <h4>❌ 缺失的关键词</h4>
+                                <div id="missing-keywords" class="tags missing"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>💡 针对性优化建议</h3>
+                        <ul id="optimization-suggestions" class="suggestion-list">
+                            <!-- 动态生成建议 -->
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card full-width">
+                    <h3>🔄 优化前后对比示例</h3>
+                    <div class="comparison-table">
+                        <div class="comparison-header">
+                            <div class="col">原简历表述 (Before)</div>
+                            <div class="col">建议修改为 (After)</div>
+                            <div class="col">修改理由</div>
+                        </div>
+                        <div id="comparison-body" class="comparison-body">
+                            <!-- 动态生成对比 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="test-data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
